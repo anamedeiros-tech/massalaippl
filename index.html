@@ -1,0 +1,237 @@
+import React, { useState } from 'react';
+import { 
+  Rocket, 
+  Users, 
+  TrendingUp, 
+  Radio, 
+  Settings, 
+  CheckCircle2, 
+  AlertCircle,
+  Calendar,
+  Gift,
+  Zap,
+  Target,
+  Instagram
+} from 'lucide-react';
+
+const App = () => {
+  const [tasks, setTasks] = useState([
+    { id: 1, title: 'Reunião com Patrick (RH)', desc: 'Segunda-feira às 10:00h (02/02) - Horário de Brasília. Direcionamento em entrevistas e reestruturação da equipe de vendas.', category: 'RH', status: 'urgente', completed: false },
+    { id: 2, title: 'Metrificação de ROI - Rádio', desc: 'Configurar no CRM a origem das vendas para avaliar o retorno real do investimento em rádio.', category: 'Marketing', status: 'importante', completed: false },
+    { id: 3, title: 'Programa de Indicação', desc: 'Criar vídeo institucional e usar comprovantes de PIX como prova social do bônus de R$ 500.', category: 'Comercial', status: 'ativo', completed: false },
+    { id: 4, title: 'Vídeo de Compra de Estoque', desc: 'Analisar criativo antigo e postar vídeo fixado no Instagram sem tráfego pago inicialmente.', category: 'Estoque', status: 'pendente', completed: false },
+    { id: 5, title: 'Ideia de Engajamento de Equipe', desc: 'Dinâmica "Gideão": notas de dinheiro por agendamento para elevar o clima e a motivação.', category: 'Cultura', status: 'planejado', completed: false },
+  ]);
+
+  const toggleTask = (id) => {
+    setTasks(tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t));
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-slate-200 font-sans border-t-4 border-orange-600">
+      {/* Navegação Superior */}
+      <nav className="border-b border-zinc-800 bg-black/50 backdrop-blur-md sticky top-0 z-50 px-6 py-4">
+        <div className="max-w-6xl mx-auto flex justify-between items-center">
+          <div className="flex items-center gap-3">
+            <div className="bg-orange-600 p-2 rounded-lg text-white">
+              <TrendingUp className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="font-extrabold text-xl tracking-tighter uppercase italic text-white">Massalai <span className="text-orange-600">Veículos</span></span>
+              <p className="text-[10px] font-bold text-zinc-500 tracking-[0.2em] uppercase">Gestão de Performance Comercial</p>
+            </div>
+          </div>
+          <div className="hidden md:flex items-center gap-4 text-[10px] font-black uppercase tracking-widest">
+            <span className="bg-orange-600/10 text-orange-500 border border-orange-500/20 px-3 py-1 rounded">Inteligência Automotiva</span>
+          </div>
+        </div>
+      </nav>
+
+      <main className="max-w-6xl mx-auto p-6 md:p-10">
+        
+        {/* Header de Título */}
+        <header className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+          <div>
+            <h1 className="text-4xl font-black text-white tracking-tighter uppercase italic mb-2">Planejamento Estratégico</h1>
+            <p className="text-zinc-400 font-medium">Foco: Reestruturação de Equipe e Metrificação de Resultados</p>
+          </div>
+          
+          {/* Banner de Próxima Reunião */}
+          <div className="bg-orange-600/10 border border-orange-500/30 p-4 rounded-2xl flex items-center gap-4 animate-pulse">
+            <div className="bg-orange-600 p-2 rounded-xl text-white">
+              <Calendar className="w-6 h-6" />
+            </div>
+            <div>
+              <p className="text-[10px] font-black text-orange-500 uppercase tracking-widest">Reunião de RH</p>
+              <p className="text-sm font-bold text-white uppercase italic">Segunda (02/02) • 10:00h (Brasília)</p>
+            </div>
+          </div>
+        </header>
+
+        {/* Grade de Diagnóstico (PPL Notas) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          {[
+            { label: 'Marketing/Mídia', score: '8.0', sub: 'Tráfego & Rádio', color: 'orange' },
+            { label: 'Comercial/Vendas', score: '9.0', sub: 'Metas & Margens', color: 'emerald' },
+            { label: 'Venda Online', score: '8.0', sub: 'Chamadas de Vídeo', color: 'orange' },
+            { label: 'Equipe Vendas', score: '6.0', sub: 'Ponto Crítico', color: 'rose' }
+          ].map((item, idx) => (
+            <div key={idx} className="bg-zinc-900/50 border border-zinc-800 p-5 rounded-2xl flex flex-col items-center group hover:border-orange-500/50 transition-all cursor-default">
+              <p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-2">{item.label}</p>
+              <span className={`text-4xl font-black italic mb-1 ${
+                item.color === 'orange' ? 'text-orange-500' : 
+                item.color === 'emerald' ? 'text-emerald-500' : 'text-rose-500'
+              }`}>{item.score}</span>
+              <p className="text-[10px] text-zinc-600 uppercase font-bold italic tracking-wider">{item.sub}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          {/* Plano de Ação - Esquerda/Centro */}
+          <div className="lg:col-span-2 space-y-6">
+            <div className="bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden shadow-2xl shadow-black/50">
+              <div className="p-6 border-b border-zinc-800 bg-zinc-900/80 flex items-center justify-between">
+                <h2 className="text-xl font-black text-white flex items-center gap-3 uppercase tracking-tighter italic">
+                  <Rocket className="text-orange-500 w-5 h-5" /> Plano de Ação Massalai
+                </h2>
+                <span className="bg-black/50 text-[10px] font-black px-3 py-1 rounded-full text-zinc-400 border border-zinc-800 uppercase tracking-widest">
+                  {tasks.filter(t => !t.completed).length} Pendentes
+                </span>
+              </div>
+              
+              <div className="p-2 space-y-1">
+                {tasks.map((task) => (
+                  <div 
+                    key={task.id} 
+                    className={`group flex items-center gap-4 p-4 rounded-2xl transition-all border border-transparent hover:bg-zinc-800/30 ${task.status === 'urgente' ? 'bg-rose-500/5' : ''}`}
+                  >
+                    <div className="relative flex items-center">
+                      <input 
+                        type="checkbox" 
+                        checked={task.completed}
+                        onChange={() => toggleTask(task.id)}
+                        className="w-6 h-6 rounded-lg border-zinc-700 bg-black text-orange-600 focus:ring-orange-500 cursor-pointer appearance-none checked:bg-orange-600 checked:border-orange-600 transition-all border-2"
+                      />
+                      {task.completed && <CheckCircle2 className="absolute text-white w-4 h-4 left-1" />}
+                    </div>
+                    
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded ${
+                          task.status === 'urgente' ? 'bg-rose-500/20 text-rose-500' : 'bg-zinc-800 text-zinc-500'
+                        }`}>
+                          {task.category}
+                        </span>
+                        {task.status === 'urgente' && <AlertCircle className="w-3 h-3 text-rose-500" />}
+                      </div>
+                      <h4 className={`text-sm font-bold mt-1 ${task.completed ? 'text-zinc-600 line-through' : 'text-zinc-100'}`}>
+                        {task.title}
+                      </h4>
+                      <p className={`text-xs mt-1 leading-relaxed ${task.completed ? 'text-zinc-700' : 'text-zinc-500 italic'}`}>
+                        {task.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Destaques Operacionais */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="bg-zinc-900 border border-zinc-800 p-6 rounded-3xl group hover:border-orange-500/30 transition-all">
+                <div className="flex items-center gap-3 mb-4">
+                  <Radio className="text-orange-500 w-5 h-5" />
+                  <h3 className="text-sm font-black text-white uppercase italic tracking-widest">Estratégia de Mídia Rádio</h3>
+                </div>
+                <p className="text-xs text-zinc-500 leading-relaxed italic">
+                  Aproveitar a força da rádio local. Ação: Registrar a origem real de cada visita no CRM para metrificação precisa do ROI.
+                </p>
+              </div>
+              <div className="bg-zinc-900 border border-zinc-800 p-6 rounded-3xl group hover:border-orange-500/30 transition-all">
+                <div className="flex items-center gap-3 mb-4">
+                  <Gift className="text-orange-500 w-5 h-5" />
+                  <h3 className="text-sm font-black text-white uppercase italic tracking-widest">Cultura de Engajamento</h3>
+                </div>
+                <p className="text-xs text-zinc-500 leading-relaxed italic">
+                  Utilizar ferramentas lúdicas e premiações imediatas para estimular o agendamento ativo de leads e elevar o clima da equipe.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Sidebar Estratégica */}
+          <div className="space-y-6">
+            {/* NOVO: Bloco de Desafios */}
+            <div className="bg-rose-500/5 border border-rose-500/20 rounded-3xl p-6 relative overflow-hidden">
+              <div className="absolute -right-4 -bottom-4 opacity-10 text-rose-500">
+                <Target className="w-32 h-32 rotate-12" />
+              </div>
+              <h2 className="text-lg font-black text-rose-500 mb-6 flex items-center gap-2 uppercase italic tracking-tighter">
+                <Zap className="w-5 h-5" /> Desafios do Mês
+              </h2>
+              <div className="space-y-4 relative z-10">
+                <div className="bg-black/40 p-4 rounded-2xl border border-white/5 flex gap-3 items-start">
+                  <Instagram className="w-4 h-4 text-rose-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="text-xs font-bold text-white uppercase mb-1">Constância no Instagram</p>
+                    <p className="text-[10px] text-zinc-400 leading-relaxed">Manter posts diários (Feed e Stories) para garantir o engajamento do algoritmo.</p>
+                  </div>
+                </div>
+                <div className="bg-black/40 p-4 rounded-2xl border border-white/5 flex gap-3 items-start">
+                  <Settings className="w-4 h-4 text-rose-500 mt-1 flex-shrink-0" />
+                  <div>
+                    <p className="text-xs font-bold text-white uppercase mb-1">Gideão em Todas as Rotinas</p>
+                    <p className="text-[10px] text-zinc-400 leading-relaxed">Integrar o uso da IA em todos os processos de atendimento e planeamento da loja.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-orange-600/5 border border-orange-500/20 rounded-3xl p-6 relative overflow-hidden">
+              <div className="absolute -right-4 -bottom-4 opacity-10 text-orange-500">
+                <Settings className="w-32 h-32 rotate-12" />
+              </div>
+              <h2 className="text-lg font-black text-orange-500 mb-6 flex items-center gap-2 uppercase italic tracking-tighter">
+                <Users className="w-5 h-5" /> Alocação de Foco
+              </h2>
+              <div className="space-y-4 relative z-10">
+                <div className="bg-black/40 p-4 rounded-2xl border border-white/5">
+                  <p className="text-[10px] font-black text-orange-500 uppercase tracking-widest mb-1 italic">Gestão (Massalai & Ana)</p>
+                  <p className="text-xs text-zinc-300 leading-relaxed">Reestruturação urgente da equipe. Cobrar disciplina e acompanhamento firme de leads.</p>
+                </div>
+                <div className="bg-black/40 p-4 rounded-2xl border border-white/5">
+                  <p className="text-[10px] font-black text-orange-500 uppercase tracking-widest mb-1 italic">SDR (Kelly)</p>
+                  <p className="text-xs text-zinc-300 leading-relaxed">Manter a excelência (Nota 8). Apoiar a triagem qualificada para o fechamento.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Diferenciais Massalai */}
+            <div className="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 shadow-xl">
+              <h2 className="text-sm font-black text-white mb-4 uppercase tracking-widest border-b border-zinc-800 pb-2 italic">Diferenciais de Venda</h2>
+              <div className="space-y-2">
+                {['Garantia de 1 Ano', 'IPVA Antecipado', 'Transferência Inclusa', 'Revisão com NF'].map((tag, i) => (
+                  <div key={i} className="flex items-center gap-2 text-xs text-zinc-500">
+                    <div className="w-1.5 h-1.5 rounded-full bg-orange-600"></div>
+                    {tag}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+      <footer className="mt-auto border-t border-zinc-900 py-10 text-center">
+        <p className="text-[10px] font-bold text-zinc-600 uppercase tracking-[0.3em]">
+          Massalai Veículos | Inteligência Automotiva G30
+        </p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
